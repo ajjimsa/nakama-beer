@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Nakama Beer: mete tu drama y deja que tus colegas lo arreglen fatal."
+    />
+    <title>Nakama Beer | Consejos de mierda</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div class="hero__backdrop" aria-hidden="true"></div>
+        <div class="hero__content">
+          <div class="brand-row">
+            <span class="brand-mark">NB</span>
+            <span>nakama.beer</span>
+          </div>
+          <h1 id="app-title">Consejos de mierda de gente que te quiere regular</h1>
+          <p class="hero-copy">
+            Mete tu drama, elige la mesa y recibe opiniones cariñosas, intensas y muy poco útiles.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Generador de consejos">
+        <form class="composer" id="advice-form">
+          <div class="field">
+            <label for="problem">Tu drama</label>
+            <textarea
+              id="problem"
+              name="problem"
+              maxlength="360"
+              placeholder="Ej: mi ex me ha escrito 'hey' a las 2:13 y tengo el móvil en la mano..."
+              required
+            ></textarea>
+            <div class="field-footer">
+              <span id="counter">0/360</span>
+              <button class="ghost-button" type="button" id="random-problem">Drama aleatorio</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>La mesa</h2>
+              <span class="selection-count" id="selection-count">4 sentados</span>
+              <button class="ghost-button" type="button" id="select-all">Todos opinan</button>
+            </div>
+            <div class="friends-grid" id="friends-grid"></div>
+          </div>
+
+          <div class="panel compact-panel">
+            <div class="panel-heading">
+              <h2>Añadir colega</h2>
+            </div>
+            <div class="friend-builder">
+              <input id="friend-name" type="text" maxlength="24" placeholder="Nombre" />
+              <input id="friend-archetype" type="text" maxlength="48" placeholder="Obsesión o personalidad" />
+              <button class="secondary-button" type="button" id="add-friend">Añadir</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" type="submit" id="ask-button">Pedir consejo</button>
+            <button class="secondary-button" type="button" id="reset">Limpiar mesa</button>
+          </div>
+        </form>
+
+        <aside class="results" aria-live="polite">
+          <div class="results-card" id="share-card">
+            <div class="receipt-top">
+              <span>Nakama Beer</span>
+              <span id="round-label">Ronda 0</span>
+            </div>
+            <p class="demo-banner" id="demo-banner" hidden>
+              <span class="demo-banner__label">Modo demo</span>
+              <span class="demo-banner__text" id="demo-banner-text"></span>
+            </p>
+            <h2 id="result-title">La mesa todavía está callada</h2>
+            <p class="prompt-preview" id="prompt-preview">
+              Escribe un problema y deja que tus amistades lo empeoren con cariño.
+            </p>
+            <div class="chat" id="chat"></div>
+            <form class="chat-compose" id="followup-form">
+              <textarea
+                id="followup"
+                rows="2"
+                maxlength="240"
+                placeholder="Responde o añade contexto para seguir la conversación..."
+              ></textarea>
+              <div class="chat-compose__actions">
+                <span class="chat-hint">La mesa sigue viva mientras haya algo que contar</span>
+                <button class="secondary-button" type="submit" id="followup-button">Seguir conversación</button>
+              </div>
+            </form>
+          </div>
+          <div class="share-actions">
+            <button class="secondary-button" type="button" id="copy-text">Copiar texto</button>
+            <button class="secondary-button" type="button" id="download-image">Descargar imagen</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="friend-template">
+      <label class="friend-card">
+        <input type="checkbox" />
+        <span class="friend-card__avatar"></span>
+        <span class="friend-card__body">
+          <strong></strong>
+          <small></small>
+        </span>
+      </label>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
